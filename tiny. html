@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiny Genius - Kids Learning</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #f0f7ff;
+    color: #263238;
+}
+
+header {
+    background: linear-gradient(120deg, #6c63ff, #00c9a7);
+    color: white;
+    text-align: center;
+    padding: 28px 12px;
+    border-radius: 0 0 30px 30px;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+.language {
+    margin-top: 15px;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 15px;
+    cursor: pointer;
+    background: white;
+    color: #5148d9;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 15px 10px;
+    justify-content: flex-start;
+}
+
+nav button {
+    flex-shrink: 0;
+    border: none;
+    background: white;
+    padding: 12px 17px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px #ddd;
+    cursor: pointer;
+}
+
+nav button.active {
+    background: #6c63ff;
+    color: white;
+}
+
+.container {
+    padding: 15px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.title {
+    text-align: center;
+    margin: 15px 0 22px;
+    color: #5148d9;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px 10px;
+    text-align: center;
+    box-shadow: 0 4px 12px #dce4ef;
+    cursor: pointer;
+    transition: 0.2s;
+    border: 2px solid transparent;
+}
+
+.card:active {
+    transform: scale(0.94);
+    border-color: #6c63ff;
+}
+
+.big {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+.card h2 {
+    color: #5148d9;
+    font-size: 24px;
+}
+
+.card p {
+    margin-top: 6px;
+    font-size: 16px;
+}
+
+.info {
+    text-align: center;
+    background: #fff3c4;
+    padding: 15px;
+    margin-bottom: 18px;
+    border-radius: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+.quiz-box {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px #ddd;
+}
+
+.quiz-box button {
+    padding: 13px;
+    margin: 7px;
+    border: none;
+    border-radius: 12px;
+    background: #e7e5ff;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media(min-width:600px) {
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌈 Tiny Genius</h1>
+    <p id="tagline">Learn • Play • Grow</p>
+    <button class="language" onclick="changeLanguage()" id="langBtn">
+        ગુજરાતી
+    </button>
+</header>
+
+<nav>
+    <button class="active" onclick="showSection('abc',this)">🔤 ABC</button>
+    <button onclick="showSection('numbers',this)">🔢 Numbers</button>
+    <button onclick="showSection('gujarati',this)">અ ગુજરાતી</button>
+    <button onclick="showSection('animals',this)">🐘 Animals</button>
+    <button onclick="showSection('colors',this)">🎨 Colours</button>
+    <button onclick="showSection('quiz',this)">🎮 Quiz</button>
+</nav>
+
+<div class="container">
+
+    <!-- ABC SECTION -->
+    <section id="abc" class="section active">
+
+        <h2 class="title" id="abcTitle">Learn English Alphabet</h2>
+
+        <div class="info" id="abcInfo">
+            👆 Tap any letter to hear its pronunciation!
+        </div>
+
+        <div class="grid" id="abcGrid"></div>
+
+    </section>
+
+    <!-- NUMBERS SECTION -->
+    <section id="numbers" class="section">
+
+        <h2 class="title" id="numTitle">Learn Numbers 1-100</h2>
+
+        <div class="info">🔢 Tap any number to hear it!</div>
+
+        <div class="grid" id="numberGrid"></div>
+
+    </section>
+
+    <!-- GUJARATI SECTION -->
+    <section id="gujarati" class="section">
+
+        <h2 class="title">ગુજરાતી મૂળાક્ષર</h2>
+
+        <div class="info">ગુજરાતી અક્ષર પર Click કરો અને સાંભળો.</div>
+
+        <div class="grid" id="gujGrid"></div>
+
+    </section>
+
+    <!-- ANIMALS SECTION -->
+    <section id="animals" class="section">
+
+        <h2 class="title" id="animalTitle">Animals & Birds</h2>
+
+        <div class="grid" id="animalGrid"></div>
+
+    </section>
+
+    <!-- COLORS SECTION -->
+    <section id="colors" class="section">
+
+        <h2 class="title" id="colorTitle">Learn Colours</h2>
+
+        <div class="grid" id="colorGrid"></div>
+
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quiz" class="section">
+
+        <h2 class="title">🎮 ABC Quiz</h2>
+
+        <div class="quiz-box">
+            <h3>Which word starts with A?</h3>
+            <br>
+
+            <button onclick="checkAnswer('Apple')">🍎 Apple</button>
+            <button onclick="checkAnswer('Ball')">⚽ Ball</button>
+            <button onclick="checkAnswer('Cat')">🐱 Cat</button>
+
+            <div id="result"></div>
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    <h3>🌟 Tiny Genius</h3>
+    <p>Made with ❤️ for Little Learners</p>
+</footer>
+
+<script>
+
+let gujaratiMode = false;
+
+// SPEAK FUNCTION
+function speak(text) {
+
+    if (!('speechSynthesis' in window)) {
+        alert("Speech is not supported in this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = gujaratiMode ? "gu-IN" : "en-IN";
+    speech.rate = 0.8;
+    speech.pitch = 1.1;
+
+    speechSynthesis.speak(speech);
+}
+
+// LANGUAGE CHANGE
+function changeLanguage() {
+
+    gujaratiMode = !gujaratiMode;
+
+    document.getElementById("langBtn").innerText =
+        gujaratiMode ? "English" : "ગુજરાતી";
+
+    document.getElementById("tagline").innerText =
+        gujaratiMode ? "શીખો • રમો • આગળ વધો" :
+        "Learn • Play • Grow";
+
+    document.getElementById("abcTitle").innerText =
+        gujaratiMode ? "અંગ્રેજી મૂળાક્ષર શીખો" :
+        "Learn English Alphabet";
+
+    document.getElementById("numTitle").innerText =
+        gujaratiMode ? "૧ થી ૧૦૦ સુધીના અંક" :
+        "Learn Numbers 1-100";
+
+    document.getElementById("animalTitle").innerText =
+        gujaratiMode ? "પ્રાણીઓ અને પક્ષીઓ" :
+        "Animals & Birds";
+
+    document.getElementById("colorTitle").innerText =
+        gujaratiMode ? "રંગો ઓળખો" :
+        "Learn Colours";
+
+    document.getElementById("abcInfo").innerText =
+        gujaratiMode ?
+        "અક્ષર પર Click કરો અને તેનો અવાજ સાંભળો!" :
+        "Tap any letter to hear its pronunciation!";
+}
+
+// SECTION CHANGE
+function showSection(id, button) {
+
+    document.querySelectorAll(".section").forEach(s => {
+        s.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+// ABC DATA
+let letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+let words = [
+    ["Apple","🍎"],["Ball","⚽"],["Cat","🐱"],
+    ["Dog","🐶"],["Elephant","🐘"],["Fish","🐟"],
+    ["Grapes","🍇"],["Hen","🐔"],["Ice Cream","🍦"],
+    ["Jug","🫗"],["Kite","🪁"],["Lion","🦁"],
+    ["Mango","🥭"],["Nest","🪺"],["Orange","🍊"],
+    ["Parrot","🦜"],["Queen","👑"],["Rabbit","🐰"],
+    ["Sun","☀️"],["Tiger","🐯"],["Umbrella","☂️"],
+    ["Van","🚐"],["Watch","⌚"],["Xylophone","🎼"],
+    ["Yak","🐂"],["Zebra","🦓"]
+];
+
+let abcGrid = document.getElementById("abcGrid");
+
+letters.forEach((letter,i) => {
+
+    let word = words[i][0];
+    let emoji = words[i][1];
+
+    let card = document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="big">${emoji}</div>
+        <h2>${letter}</h2>
+        <p>${letter} for ${word}</p>
+    `;
+
+    card.onclick = () => {
+        speak(gujaratiMode ?
+            letter + " for " + word :
+            letter + " for " + word
+        );
+    };
+
+    abcGrid.appendChild(card);
+});
+
+// NUMBERS
+let numberGrid = document.getElementById("numberGrid");
+
+for(let i=1;i<=100;i++) {
+
+    let card = document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="big">🔢</div>
+        <h2>${i}</h2>
+    `;
+
+    card.onclick = () => speak(i.toString());
+
+    numberGrid.appendChild(card);
+}
+
+// GUJARATI ALPHABET
+let gujaratiLetters = [
+    "અ","આ","ઇ","ઈ","ઉ","ઊ","ઋ",
+    "એ","ઐ","ઓ","ઔ","અં","અઃ",
+    "ક","ખ","ગ","ઘ","ઙ",
+    "ચ","છ","જ","ઝ","ઞ",
+    "ટ","ઠ","ડ","ઢ","ણ",
+    "ત","થ","દ","ધ","ન",
+    "પ","ફ","બ","ભ","મ",
+    "ય","ર","લ","વ",
+    "શ","ષ","સ","હ","ળ"
+];
+
+let gujGrid = document.getElementById("gujGrid");
+
+gujaratiLetters.forEach(letter => {
+
+    let card = document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="big">📖</div>
+        <h2>${letter}</h2>
+    `;
+
+    card.onclick = () => {
+        let oldMode = gujaratiMode;
+        gujaratiMode = true;
+        speak(letter);
+        gujaratiMode = oldMode;
+    };
+
+    gujGrid.appendChild(card);
+});
+
+// ANIMALS AND BIRDS
+let animals = [
+    ["Lion","સિંહ","🦁"],
+    ["Tiger","વાઘ","🐯"],
+    ["Elephant","હાથી","🐘"],
+    ["Dog","કૂતરો","🐶"],
+    ["Cat","બિલાડી","🐱"],
+    ["Monkey","વાંદરો","🐵"],
+    ["Cow","ગાય","🐄"],
+    ["Horse","ઘોડો","🐎"],
+    ["Rabbit","સસલું","🐰"],
+    ["Peacock","મોર","🦚"],
+    ["Parrot","પોપટ","🦜"],
+    ["Sparrow","ચકલી","🐦"],
+    ["Duck","બતક","🦆"],
+    ["Owl","ઘુવડ","🦉"],
+    ["Butterfly","પતંગિયું","🦋"],
+    ["Fish","માછલી","🐟"]
+];
+
+let animalGrid = document.getElementById("animalGrid");
+
+animals.forEach(item => {
+
+    let card = document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="big">${item[2]}</div>
+        <h2>${gujaratiMode ? item[1] : item[0]}</h2>
+        <p>${gujaratiMode ? item[0] : item[1]}</p>
+    `;
+
+    card.onclick = () => {
+        let oldMode = gujaratiMode;
+        gujaratiMode = true;
+        speak(item[1]);
+        gujaratiMode = oldMode;
+    };
+
+    animalGrid.appendChild(card);
+});
+
+// COLOURS
+let colors = [
+    ["Red","લાલ","#ff4545"],
+    ["Blue","વાદળી","#3985ff"],
+    ["Green","લીલો","#35bd67"],
+    ["Yellow","પીળો","#ffda38"],
+    ["Pink","ગુલાબી","#ff80b5"],
+    ["Orange","નારંગી","#ff9d36"],
+    ["Purple","જાંબલી","#a66cff"],
+    ["Black","કાળો","#222222"],
+    ["White","સફેદ","#eeeeee"],
+    ["Brown","ભૂરો","#996633"]
+];
+
+let colorGrid = document.getElementById("colorGrid");
+
+colors.forEach(item => {
+
+    let card = document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="big" style="color:${item[2]}">●</div>
+        <h2>${gujaratiMode ? item[1] : item[0]}</h2>
+        <p>${gujaratiMode ? item[0] : item[1]}</p>
+    `;
+
+    card.onclick = () => {
+        let oldMode = gujaratiMode;
+        gujaratiMode = true;
+        speak(item[1]);
+        gujaratiMode = oldMode;
+    };
+
+    colorGrid.appendChild(card);
+});
+
+// QUIZ
+function checkAnswer(answer) {
+
+    let result = document.getElementById("result");
+
+    if(answer === "Apple") {
+
+        result.innerText = "🎉 Correct! Very Good!";
+        result.style.color = "green";
+
+        speak("Very good! Apple!");
+
+    } else {
+
+        result.innerText = "❌ Try Again!";
+        result.style.color = "red";
+
+        speak("Try again");
+    }
+}
+
+</script>
+
+</body>
+</html>
